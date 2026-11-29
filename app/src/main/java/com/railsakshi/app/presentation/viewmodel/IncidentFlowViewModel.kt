@@ -96,6 +96,16 @@ class IncidentFlowViewModel @Inject constructor(
         viewModelScope.launch {
             incidentRepository.observeIncidentBundle(incidentId).collectLatest { latest ->
                 _bundle.value = latest
+                val existingPdfPath = latest?.report?.localFilePath
+                if (!existingPdfPath.isNullOrBlank() && _feedback.value.exportedPdfUri == null) {
+                    val pdfFile = File(existingPdfPath)
+                    if (pdfFile.exists() && pdfFile.length() > 0L) {
+                        _feedback.value = _feedback.value.copy(
+                            exportedPdfUri = reportGenerator.getShareUri(pdfFile),
+                            exportedPdfFileName = pdfFile.name
+                        )
+                    }
+                }
             }
         }
     }

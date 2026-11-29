@@ -181,4 +181,50 @@ class RoomAndRepositoryIntegrationTest {
         }
         assertTrue(threwIo)
     }
+
+    @Test
+    fun `persisted incident recovers intact across database close and reopen`() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dbName = "rs_restart.db"
+        context.getDatabasePath(dbName).parentFile?.mkdirs()
+        val jId = UUID.randomUUID().toString()
+        val iId = UUID.randomUUID().toString()
+
+        val firstDb = Room.databaseBuilder(context, RailSakshiDatabase::class.java, dbName)
+            .allowMainThreadQueries()
+            .build()
+        val firstRepo = IncidentRepositoryImpl(
+            firstDb.journeyDao(), firstDb.incidentDao(), firstDb.evidenceDao(),
+            firstDb.transcriptDao(), firstDb.analysisDao(), firstDb.reportDao(),
+            storageManager, apiService
+        )
+        firstDb.journeyDao().upsert(
+            Journey(jId, JourneyType.PNR, "1123456789", "12951", "Rajdhani", "MMCT", "NDLS", "27-11-2026", JourneyStatus.ACTIVE, false, SyncStatus.PENDING_SYNC, 1000L, 1000L).let {
+                com.railsakshi.app.data.local.entities.JourneyEntity(
+                    it.id, it.journeyType, it.identifier, it.trainNumber, it.trainName,
+                    it.source, it.destination, it.journeyDate, it.status, it.isVerified,
+                    it.syncStatus, it.createdAt, it.updatedAt
+                )
+            }
+        )
+        firstRepo.createOrUpdateIncident(
+            Incident(iId, jId, "Standard Tea", null, "150ml", 2, null, 40.0, 40.0, true, IncidentStatus.EVIDENCE_COLLECTED, SyncStatus.PENDING_SYNC, null, 2000L, 2000L)
+        )
+        firstDb.close()
+
+        val reopenedDb = Room.databaseBuilder(context, RailSakshiDatabase::class.java, dbName)
+            .allowMainThreadQueries()
+            .build()
+        val reopenedRepo = IncidentRepositoryImpl(
+            reopenedDb.journeyDao(), reopenedDb.incidentDao(), reopenedDb.evidenceDao(),
+            reopenedDb.transcriptDao(), reopenedDb.analysisDao(), reopenedDb.reportDao(),
+            storageManager, apiService
+        )
+        val recovered = reopenedRepo.getIncidentBundle(iId)
+        assertNotNull(recovered)
+        assertEquals("Standard Tea", recovered?.incident?.productName)
+        assertEquals(40.0, recovered?.incident?.amountDemanded ?: 0.0, 0.01)
+        reopenedDb.close()
+        context.deleteDatabase(dbName)
+    }
 }

@@ -154,21 +154,7 @@ fun RailSakshiNavHost(
                     }
                 },
                 onOpenIncident = { inc ->
-                    val dest = when (inc.status) {
-                        IncidentStatus.DRAFT, IncidentStatus.RECORDING_VENDOR ->
-                            Screen.VendorRecording.create(inc.id)
-                        IncidentStatus.RECORDING_PASSENGER ->
-                            Screen.PassengerStatement.create(inc.id)
-                        IncidentStatus.EVIDENCE_COLLECTED ->
-                            Screen.SupportingEvidence.create(inc.id)
-                        IncidentStatus.ANALYZED ->
-                            Screen.IncidentAnalysis.create(inc.id)
-                        IncidentStatus.REPORT_APPROVED ->
-                            Screen.IncidentReport.create(inc.id)
-                        IncidentStatus.COMPLAINT_PREPARED ->
-                            Screen.ComplaintAssistance.create(inc.id)
-                    }
-                    navController.navigate(dest)
+                    navController.navigate(routeForIncident(inc.status, inc.id))
                 },
                 onUpdateJourneyStatus = { status ->
                     journeyViewModel.updateJourneyStatus(journeyId, status)
@@ -420,7 +406,7 @@ fun RailSakshiNavHost(
                 incidents = incidents,
                 isOnline = isOnline,
                 onOpenIncident = { inc ->
-                    navController.navigate(Screen.IncidentReport.create(inc.id))
+                    navController.navigate(routeForIncident(inc.status, inc.id))
                 },
                 onDeleteIncident = { id -> journeyViewModel.deleteIncident(id) },
                 onBack = { navController.popBackStack() }
@@ -459,4 +445,13 @@ fun RailSakshiNavHost(
             )
         }
     }
+}
+
+private fun routeForIncident(status: IncidentStatus, incidentId: String): String = when (status) {
+    IncidentStatus.DRAFT, IncidentStatus.RECORDING_VENDOR -> Screen.VendorRecording.create(incidentId)
+    IncidentStatus.RECORDING_PASSENGER -> Screen.PassengerStatement.create(incidentId)
+    IncidentStatus.EVIDENCE_COLLECTED -> Screen.SupportingEvidence.create(incidentId)
+    IncidentStatus.ANALYZED -> Screen.IncidentAnalysis.create(incidentId)
+    IncidentStatus.REPORT_APPROVED -> Screen.IncidentReport.create(incidentId)
+    IncidentStatus.COMPLAINT_PREPARED -> Screen.ComplaintAssistance.create(incidentId)
 }

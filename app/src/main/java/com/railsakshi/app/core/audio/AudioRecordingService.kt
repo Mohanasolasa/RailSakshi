@@ -6,10 +6,12 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import com.railsakshi.app.MainActivity
 import com.railsakshi.app.R
@@ -110,7 +112,12 @@ class AudioRecordingService : LifecycleService() {
             stopRecordingInternal(discard = false)
         }
         ensureNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification())
+        val fgType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), fgType)
 
         try {
             outputFile.parentFile?.mkdirs()

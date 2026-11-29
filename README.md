@@ -92,15 +92,21 @@ See [.env.example](.env.example) and [backend/.env.example](backend/.env.example
 Base URL defaults to `http://10.0.2.2:4000/` for Android emulator development. See [docs/API_SPECIFICATION.md](docs/API_SPECIFICATION.md) for endpoints (`POST/GET /api/journeys`, `POST/GET /api/incidents`, `POST /api/transcribe`, `POST /api/ocr`, `POST /api/analyze`, `POST/GET /api/reports`).
 
 ## Testing Instructions
-- Android unit, integration, failure, and Compose UI tests: `./gradlew testDebugUnitTest`
+- Android compile, tests, and debug APK build:
+  ```bash
+  ./gradlew --no-daemon compileDebugKotlin testDebugUnitTest assembleDebug
+  ```
+- Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
 - Backend API tests: `cd backend && npm test`
 - Current test reports: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md)
+- Physical device verification checklist: [docs/DEVICE_TESTING_CHECKLIST.md](docs/DEVICE_TESTING_CHECKLIST.md)
 
 ## Known Limitations
 - **Live PNR / UTS Verification**: Authorised Indian Railways / IRCTC PNR APIs are not publicly open; manual/voice entries are honestly marked `UNVERIFIED`.
 - **Live IRCTC Menu Rates**: `https://menurates.irctc.co.in/` provides no public API; RailSakshi bundles a documented static reference tariff for standard Mail/Express items and displays `"Price could not be independently verified."` for unknown items.
 - **RailMadad Auto-Submission**: RailMadad has no public third-party submission API; RailSakshi prepares the summary, PDF, and 139 script for passenger-initiated submission.
 - **Server STT / LLM**: Requires configuring `OPENAI_API_KEY` and `GEMINI_API_KEY` on the backend server.
+- **Physical Device Testing**: All 28 Android unit/integration/UI tests and 8 backend tests pass; physical handset testing (microphone, camera, Android 14/15 foreground service) remains to be executed using [docs/DEVICE_TESTING_CHECKLIST.md](docs/DEVICE_TESTING_CHECKLIST.md).
 
 ## Privacy & Security
 - Recording starts only on explicit user button press with an active foreground notification.

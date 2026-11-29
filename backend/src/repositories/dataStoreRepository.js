@@ -114,11 +114,17 @@ export async function getIncidentById(id) {
   };
 }
 
+function safePathSegment(raw, fallback = 'unknown') {
+  return String(raw || fallback).replace(/[^A-Za-z0-9_-]/g, '_');
+}
+
 export async function uploadPrivateAudio(userId, incidentId, evidenceId, fileBuffer, mimeType) {
   const supabase = getSupabaseAdmin();
   if (!supabase) return null;
-  const ownerFolder = userId || 'anonymous-device';
-  const objectPath = `${ownerFolder}/${incidentId}/${evidenceId}.m4a`;
+  const ownerFolder = safePathSegment(userId, 'anonymous-device');
+  const safeIncident = safePathSegment(incidentId, 'unknown');
+  const safeEvidence = safePathSegment(evidenceId, 'unknown');
+  const objectPath = `${ownerFolder}/${safeIncident}/${safeEvidence}.m4a`;
   const { error } = await supabase.storage
     .from(env.supabaseStorageBucket)
     .upload(objectPath, fileBuffer, { contentType: mimeType, upsert: true });

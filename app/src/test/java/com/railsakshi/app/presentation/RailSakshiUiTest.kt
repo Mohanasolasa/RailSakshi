@@ -26,6 +26,8 @@ import com.railsakshi.app.domain.model.Transcript
 import com.railsakshi.app.domain.model.TranscriptType
 import com.railsakshi.app.domain.model.TranscriptionState
 import com.railsakshi.app.presentation.complaint.ComplaintAssistanceScreen
+import com.railsakshi.app.presentation.dashboard.JourneyDashboardScreen
+import com.railsakshi.app.presentation.history.IncidentHistoryScreen
 import com.railsakshi.app.presentation.recording.VendorRecordingScreen
 import com.railsakshi.app.presentation.report.IncidentReportScreen
 import com.railsakshi.app.presentation.splash.LanguageSelectionScreen
@@ -186,6 +188,50 @@ class RailSakshiUiTest {
         composeRule.onNodeWithText("RailMadad / 139 Reference Number").performScrollTo().performTextInput("RM-2026-8841")
         composeRule.onNodeWithText("Save Reference Number").performScrollTo().performClick()
         assertEquals("RM-2026-8841", savedRef)
+    }
+
+    @Test
+    fun `dashboard displays journey details and opens report incident action`() {
+        var reported = false
+        val sample = sampleBundle(approved = false)
+        composeRule.setContent {
+            RailSakshiTheme {
+                JourneyDashboardScreen(
+                    journey = sample.journey,
+                    incidents = listOf(sample.incident),
+                    draftIncident = null,
+                    isOnline = false,
+                    onReportNewIncident = { reported = true },
+                    onOpenIncident = {},
+                    onUpdateJourneyStatus = {},
+                    onRegisterAnotherJourney = {},
+                    onOpenHistory = {},
+                    onOpenSettings = {}
+                )
+            }
+        }
+        composeRule.onNodeWithText("PNR 1123456789").assertExists()
+        composeRule.onNodeWithText("UNVERIFIED").assertExists()
+        composeRule.onNodeWithText("Report Overcharging Incident").performScrollTo().performClick()
+        assertTrue(reported)
+    }
+
+    @Test
+    fun `incident history renders saved incidents with status`() {
+        val sample = sampleBundle(approved = false)
+        composeRule.setContent {
+            RailSakshiTheme {
+                IncidentHistoryScreen(
+                    incidents = listOf(sample.incident),
+                    isOnline = true,
+                    onOpenIncident = {},
+                    onDeleteIncident = {},
+                    onBack = {}
+                )
+            }
+        }
+        composeRule.onNodeWithText("Rail Neer").assertExists()
+        composeRule.onNodeWithText("ANALYZED").assertExists()
     }
 
     private fun sampleBundle(approved: Boolean): IncidentBundle {
