@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RailSakshi" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/brand_slate_navy</item>
+        <item name="android:navigationBarColor">@color/brand_surface</item>
+    </style>
+
+    <style name="Theme.RailSakshi.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_slate_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.RailSakshi</item>
+    </style>
+</resources>

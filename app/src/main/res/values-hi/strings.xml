@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RailSakshi</string>
+    <string name="app_tagline">हर यात्री को उचित सेवा का अधिकार है।</string>
+    <string name="app_disclaimer_short">रेल यात्रियों के लिए साक्ष्य-सहायता मंच। भारतीय रेलवे या IRCTC से संबद्ध नहीं।</string>
+
+    <string name="recording_channel_name">ऑडियो साक्ष्य रिकॉर्डिंग</string>
+    <string name="recording_channel_description">जब भी आप विक्रेता या यात्री ऑडियो रिकॉर्ड करते हैं, सक्रिय संकेतक दिखाता है।</string>
+    <string name="recording_notification_title">RailSakshi रिकॉर्डिंग चालू है</string>
+    <string name="recording_notification_body">ऑडियो साक्ष्य ऐप के निजी स्टोरेज में सहेजा जा रहा है।</string>
+
+    <string name="status_online">ऑनलाइन</string>
+    <string name="status_offline">ऑफलाइन मोड</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_discard">हटाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_edit">संपादित करें</string>
+
+    <string name="select_language_title">अपनी पसंदीदा भाषा चुनें</string>
+    <string name="select_language_subtitle">सभी स्क्रीन, वॉइस निर्देश और वाक् पहचान आपकी चुनी भाषा के अनुसार चलेंगे।</string>
+    <string name="consent_title">रिकॉर्डिंग और साक्ष्य सहमति</string>
+    <string name="consent_body">RailSakshi केवल तभी ऑडियो रिकॉर्ड करता है जब आप स्वयं रिकॉर्डिंग शुरू करें दबाते हैं। रिकॉर्डिंग आपके फोन के निजी स्टोरेज में रहती है। कृपया किसी से टकराव न करें।</string>
+    <string name="consent_checkbox">मैं रिकॉर्डिंग और साक्ष्य संग्रहण को समझता/समझती हूँ तथा नियम और गोपनीयता नीति से सहमत हूँ।</string>
+    <string name="consent_accept_button">स्वीकार करें और आगे बढ़ें</string>
+
+    <string name="journey_reg_title">अपनी यात्रा दर्ज करें</string>
+    <string name="journey_voice_prompt">RailSakshi में आपका स्वागत है। कृपया अपना PNR या UTS टिकट नंबर बताएं।</string>
+    <string name="journey_tap_to_speak">PNR या UTS नंबर बोलें</string>
+    <string name="journey_listening">टिकट नंबर सुन रहा है...</string>
+    <string name="journey_manual_label">PNR (10 अंक) या UTS टिकट नंबर</string>
+    <string name="journey_upload_ticket">टिकट फोटो स्कैन करें (OCR)</string>
+    <string name="journey_unverified_notice">असत्यापित यात्रा विवरण: लाइव PNR जांच के लिए अधिकृत API आवश्यक है। नीचे विवरण दर्ज करें।</string>
+    <string name="journey_confirm_button">यात्रा की पुष्टि करें</string>
+
+    <string name="dashboard_title">यात्रा डैशबोर्ड</string>
+    <string name="report_incident_cta">अधिक मूल्य वसूली की घटना दर्ज करें</string>
+    <string name="incident_history_title">घटना इतिहास</string>
+    <string name="no_incidents_yet">इस यात्रा में अभी कोई घटना दर्ज नहीं की गई है।</string>
+    <string name="resume_draft_banner">अधूरा ड्राफ्ट मिला। वहीं से आगे बढ़ें।</string>
+
+    <string name="vendor_recording_title">विक्रेता बातचीत रिकॉर्डिंग</string>
+    <string name="vendor_recording_instruction">विक्रेता द्वारा मांगी गई कीमत दर्ज करने के लिए स्पष्ट रूप से रिकॉर्डिंग शुरू करें। विवाद से बचें।</string>
+    <string name="start_recording">रिकॉर्डिंग शुरू करें</string>
+    <string name="stop_recording">रोकें और सहेजें</string>
+    <string name="recording_active_badge">रिकॉर्डिंग जारी है</string>
+    <string name="discard_recording_confirm">क्या यह ऑडियो रिकॉर्डिंग हटानी है? इसे वापस नहीं लाया जा सकता।</string>
+    <string name="passenger_statement_title">स्वतंत्र यात्री बयान</string>
+    <string name="passenger_statement_prompt">कृपया अपने शब्दों में बताएं कि क्या हुआ।</string>
+
+    <string name="evidence_title">उत्पाद और रसीद साक्ष्य</string>
+    <string name="capture_product_photo">उत्पाद की फोटो लें</string>
+    <string name="upload_existing_photo">मौजूदा फोटो चुनें</string>
+    <string name="ocr_review_notice">OCR परिणाम स्वचालित हैं और उनमें त्रुटि हो सकती है। कृपया नीचे सभी विवरण जांचें।</string>
+
+    <string name="transcription_review_title">ट्रांसक्रिप्ट समीक्षा</string>
+    <string name="analysis_title">साक्ष्य विश्लेषण</string>
+    <string name="price_unverified_exact">Price could not be independently verified.</string>
+    <string name="report_title">घटना साक्ष्य रिपोर्ट</string>
+    <string name="approve_report_button">शिकायत के लिए रिपोर्ट स्वीकृत करें</string>
+    <string name="export_pdf_button">PDF बनाएं और साझा करें</string>
+    <string name="complaint_title">शिकायत सहायता</string>
+    <string name="open_railmadad">RailMadad पोर्टल खोलें</string>
+    <string name="call_139_helpline">139 रेलवे हेल्पलाइन पर कॉल करें</string>
+</resources>

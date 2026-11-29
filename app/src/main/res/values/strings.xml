@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RailSakshi</string>
+    <string name="app_tagline">Every Passenger Deserves Fair Service.</string>
+    <string name="app_disclaimer_short">Evidence-assistance platform for railway passengers. Not affiliated with Indian Railways or IRCTC.</string>
+
+    <!-- Recording notification -->
+    <string name="recording_channel_name">Audio Evidence Recording</string>
+    <string name="recording_channel_description">Displays an active indicator whenever you record vendor or passenger audio evidence.</string>
+    <string name="recording_notification_title">RailSakshi Recording Active</string>
+    <string name="recording_notification_body">Audio evidence is being saved to app-private storage.</string>
+
+    <!-- Common -->
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline Mode</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_edit">Edit</string>
+
+    <!-- Language & Onboarding -->
+    <string name="select_language_title">Choose Your Preferred Language</string>
+    <string name="select_language_subtitle">All screens, voice prompts, and speech recognition adapt to your language.</string>
+    <string name="consent_title">Recording and Evidence Consent</string>
+    <string name="consent_body">RailSakshi records audio only when you explicitly press Start Recording. Recordings stay in app-private storage on your phone unless you choose to sync or export them. Never secretly record or confront anyone.</string>
+    <string name="consent_checkbox">I understand how recording and evidence storage work, and agree to the Terms and Privacy Policy.</string>
+    <string name="consent_accept_button">Accept and Continue</string>
+
+    <!-- Journey Registration -->
+    <string name="journey_reg_title">Register Your Journey</string>
+    <string name="journey_voice_prompt">Welcome to RailSakshi. Please tell me your PNR or UTS ticket number.</string>
+    <string name="journey_tap_to_speak">Speak PNR or UTS Number</string>
+    <string name="journey_listening">Listening for ticket number...</string>
+    <string name="journey_manual_label">PNR (10 digits) or UTS Ticket Number</string>
+    <string name="journey_upload_ticket">Scan Ticket Photo (OCR)</string>
+    <string name="journey_unverified_notice">Unverified journey details: live railway PNR lookup requires an authorised API key. Enter or confirm train details below.</string>
+    <string name="journey_confirm_button">Confirm Journey</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Journey Dashboard</string>
+    <string name="report_incident_cta">Report Overcharging Incident</string>
+    <string name="incident_history_title">Incident History</string>
+    <string name="no_incidents_yet">No incidents documented for this journey yet.</string>
+    <string name="resume_draft_banner">Unfinished draft incident found. Resume where you left off.</string>
+
+    <!-- Recording & Statement -->
+    <string name="vendor_recording_title">Vendor Conversation Recording</string>
+    <string name="vendor_recording_instruction">Start recording explicitly to document the price quoted by the vendor. Avoid confrontation.</string>
+    <string name="start_recording">Start Recording</string>
+    <string name="stop_recording">Stop and Save</string>
+    <string name="recording_active_badge">RECORDING IN PROGRESS</string>
+    <string name="discard_recording_confirm">Discard this audio recording? This cannot be undone.</string>
+    <string name="passenger_statement_title">Independent Passenger Statement</string>
+    <string name="passenger_statement_prompt">Please explain what happened in your own words.</string>
+
+    <!-- Evidence & OCR -->
+    <string name="evidence_title">Supporting Product and Receipt Evidence</string>
+    <string name="capture_product_photo">Capture Product Photo</string>
+    <string name="upload_existing_photo">Upload Existing Photo</string>
+    <string name="ocr_review_notice">OCR output is automated and may contain errors. Review and correct every field below.</string>
+
+    <!-- Transcription, Analysis, Report, Complaint -->
+    <string name="transcription_review_title">Transcription Review</string>
+    <string name="analysis_title">Evidence Intelligence Analysis</string>
+    <string name="price_unverified_exact">Price could not be independently verified.</string>
+    <string name="report_title">Incident Evidence Report</string>
+    <string name="approve_report_button">Approve Report for Complaint</string>
+    <string name="export_pdf_button">Generate and Export PDF</string>
+    <string name="complaint_title">Complaint Assistance</string>
+    <string name="open_railmadad">Open RailMadad Portal</string>
+    <string name="call_139_helpline">Dial 139 Railway Helpline</string>
+</resources>

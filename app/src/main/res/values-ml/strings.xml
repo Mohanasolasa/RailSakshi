@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RailSakshi</string>
+    <string name="app_tagline">ഓരോ യാത്രക്കാരനും ന്യായമായ സേവനത്തിന് അർഹതയുണ്ട്.</string>
+    <string name="app_disclaimer_short">റെയിൽവേ യാത്രക്കാർക്കുള്ള തെളിവ് സഹായ പ്ലാറ്റ്‌ഫോം. ഇന്ത്യൻ റെയിൽവേയുമായോ IRCTC യുമായി ബന്ധമില്ല.</string>
+
+    <string name="recording_channel_name">ഓഡിയോ തെളിവ് റെക്കോർഡിംഗ്</string>
+    <string name="recording_channel_description">നിങ്ങൾ ഓഡിയോ റെക്കോർഡ് ചെയ്യുമ്പോൾ സജീവ സൂചകം കാണിക്കുന്നു.</string>
+    <string name="recording_notification_title">RailSakshi റെക്കോർഡിംഗ് നടക്കുന്നു</string>
+    <string name="recording_notification_body">ഓഡിയോ തെളിവ് ആപ്പിന്റെ സ്വകാര്യ സ്റ്റോറേജിൽ സൂക്ഷിക്കുന്നു.</string>
+
+    <string name="status_online">ഓൺലൈൻ</string>
+    <string name="status_offline">ഓഫ്‌ലൈൻ മോഡ്</string>
+    <string name="action_continue">തുടരുക</string>
+    <string name="action_back">തിരികെ</string>
+    <string name="action_save">സേവ് ചെയ്യുക</string>
+    <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="action_skip">ഒഴിവാക്കുക</string>
+    <string name="action_discard">നീക്കം ചെയ്യുക</string>
+    <string name="action_cancel">റദ്ദാക്കുക</string>
+    <string name="action_confirm">സ്ഥിരീകരിക്കുക</string>
+    <string name="action_edit">തിരുത്തുക</string>
+
+    <string name="select_language_title">നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="select_language_subtitle">സ്ക്രീനുകളും ശബ്ദ നിർദ്ദേശങ്ങളും സംഭാഷണ തിരിച്ചറിയലും നിങ്ങളുടെ ഭാഷയിൽ പ്രവർത്തിക്കും.</string>
+    <string name="consent_title">റെക്കോർഡിംഗും തെളിവ് സമ്മതവും</string>
+    <string name="consent_body">നിങ്ങൾ റെക്കോർഡിംഗ് ആരംഭിക്കുക അമർത്തുമ്പോൾ മാത്രമേ RailSakshi ഓഡിയോ റെക്കോർഡ് ചെയ്യുകയുള്ളൂ. ഫയലുകൾ ഫോണിന്റെ സ്വകാര്യ സ്റ്റോറേജിൽ സുരക്ഷിതമായിരിക്കും. തർക്കങ്ങൾ ഒഴിവാക്കുക.</string>
+    <string name="consent_checkbox">റെക്കോർഡിംഗും തെളിവ് സംരക്ഷണ നിയമങ്ങളും ഞാൻ മനസ്സിലാക്കി അംഗീകരിക്കുന്നു.</string>
+    <string name="consent_accept_button">അംഗീകരിച്ച് തുടരുക</string>
+
+    <string name="journey_reg_title">നിങ്ങളുടെ യാത്ര രജിസ്റ്റർ ചെയ്യുക</string>
+    <string name="journey_voice_prompt">RailSakshi-യിലേക്ക് സ്വാഗതം. ദയവായി നിങ്ങളുടെ PNR അല്ലെങ്കിൽ UTS ടിക്കറ്റ് നമ്പർ പറയുക.</string>
+    <string name="journey_tap_to_speak">PNR അല്ലെങ്കിൽ UTS നമ്പർ പറയുക</string>
+    <string name="journey_listening">ടിക്കറ്റ് നമ്പർ കേൾക്കുന്നു...</string>
+    <string name="journey_manual_label">PNR (10 അക്കങ്ങൾ) അല്ലെങ്കിൽ UTS ടിക്കറ്റ് നമ്പർ</string>
+    <string name="journey_upload_ticket">ടിക്കറ്റ് ഫോട്ടോ സ്കാൻ ചെയ്യുക (OCR)</string>
+    <string name="journey_unverified_notice">സ്ഥിരീകരിക്കാത്ത യാത്രാ വിവരങ്ങൾ: ലൈവ് PNR പരിശോധനയ്ക്ക് അംഗീകൃത API ആവശ്യമാണ്. താഴെ വിവരങ്ങൾ നൽകുക.</string>
+    <string name="journey_confirm_button">യാത്ര സ്ഥിരീകരിക്കുക</string>
+
+    <string name="dashboard_title">യാത്രാ ഡാഷ്‌ബോർഡ്</string>
+    <string name="report_incident_cta">അമിത വില ഈടാക്കിയ സംഭവം രേഖപ്പെടുത്തുക</string>
+    <string name="incident_history_title">സംഭവ ചരിത്രം</string>
+    <string name="no_incidents_yet">ഈ യാത്രയിൽ ഇതുവരെ സംഭവങ്ങളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.</string>
+    <string name="resume_draft_banner">പൂർത്തിയാകാത്ത ഡ്രാഫ്റ്റ് കണ്ടെത്തി. അവിടെ നിന്ന് തുടരുക.</string>
+
+    <string name="vendor_recording_title">വിൽപ്പനക്കാരനുമായുള്ള സംഭാഷണം റെക്കോർഡിംഗ്</string>
+    <string name="vendor_recording_instruction">വിൽപ്പനക്കാരൻ ആവശ്യപ്പെട്ട തുക രേഖപ്പെടുത്താൻ വ്യക്തമായി റെക്കോർഡിംഗ് ആരംഭിക്കുക. തർക്കങ്ങൾ ഒഴിവാക്കുക.</string>
+    <string name="start_recording">റെക്കോർഡിംഗ് ആരംഭിക്കുക</string>
+    <string name="stop_recording">നിർത്തി സേവ് ചെയ്യുക</string>
+    <string name="recording_active_badge">റെക്കോർഡിംഗ് നടക്കുന്നു</string>
+    <string name="discard_recording_confirm">ഈ ഓഡിയോ റെക്കോർഡിംഗ് നീക്കം ചെയ്യണോ? ഇത് തിരികെ ലഭിക്കില്ല.</string>
+    <string name="passenger_statement_title">യാത്രക്കാരന്റെ സ്വതന്ത്ര വിവരണം</string>
+    <string name="passenger_statement_prompt">ദയവായി എന്താണ് സംഭവിച്ചതെന്ന് സ്വന്തം വാക്കുകളിൽ വിശദീകരിക്കുക.</string>
+
+    <string name="evidence_title">ഉൽപ്പന്നവും രസീതും തെളിവുകൾ</string>
+    <string name="capture_product_photo">ഉൽപ്പന്നത്തിന്റെ ഫോട്ടോ എടുക്കുക</string>
+    <string name="upload_existing_photo">നിലവിലുള്ള ഫോട്ടോ തിരഞ്ഞെടുക്കുക</string>
+    <string name="ocr_review_notice">OCR ഫലങ്ങളിൽ പിശകുകൾ ഉണ്ടാകാം. താഴെയുള്ള വിവരങ്ങൾ പരിശോധിച്ച് തിരുത്തുക.</string>
+
+    <string name="transcription_review_title">ട്രാൻസ്ക്രിപ്റ്റ് അവലോകനം</string>
+    <string name="analysis_title">തെളിവ് വിശകലനം</string>
+    <string name="price_unverified_exact">Price could not be independently verified.</string>
+    <string name="report_title">സംഭവ തെളിവ് റിപ്പോർട്ട്</string>
+    <string name="approve_report_button">പരാതിക്കായി റിപ്പോർട്ട് അംഗീകരിക്കുക</string>
+    <string name="export_pdf_button">PDF നിർമ്മിച്ച് പങ്കിടുക</string>
+    <string name="complaint_title">പരാതി സഹായം</string>
+    <string name="open_railmadad">RailMadad പോർട്ടൽ തുറക്കുക</string>
+    <string name="call_139_helpline">139 റെയിൽവേ ഹെൽപ്പ്‌ലൈനിലേക്ക് വിളിക്കുക</string>
+</resources>

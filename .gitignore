@@ -1,0 +1,47 @@
+# Gradle & Android Studio
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing & Secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+!.env.example
+google-services.json
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/coverage/
+backend/uploads/
+backend/*.log
+
+# Private passenger recordings, evidence & generated documents
+*.m4a
+*.aac
+*.wav
+*.mp3
+*.pdf
+!docs/**/*.pdf
+evidence_samples/
+passenger_data/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
