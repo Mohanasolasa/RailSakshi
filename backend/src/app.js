@@ -10,12 +10,17 @@ import { ok, fail } from './utils/apiResponse.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' }
+    })
+  );
   app.use(
     cors({
       origin: env.corsAllowedOrigins,
-      methods: ['GET', 'POST', 'OPTIONS']
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
     })
   );
   app.use(

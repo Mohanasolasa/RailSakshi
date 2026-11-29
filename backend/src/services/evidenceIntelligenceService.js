@@ -23,6 +23,14 @@ export function extractAmounts(text) {
   return [...results];
 }
 
+export function extractOcrMrp(text) {
+  if (!text) return null;
+  const mrpMatch = text.match(/(?:M\.?R\.?P\.?|Max\.?\s*Retail\s*Price|Rs\.?|₹|INR)\s*[:\-]?\s*(\d{1,4}(?:\.\d{1,2})?)/i);
+  if (!mrpMatch) return null;
+  const parsed = Number(mrpMatch[1]);
+  return Number.isFinite(parsed) && parsed >= 1 && parsed <= 10000 ? parsed : null;
+}
+
 export function lookupTariffPrice(productName, packageSize, printedMrp) {
   if (typeof printedMrp === 'number' && printedMrp > 0) {
     return {
@@ -52,6 +60,7 @@ export function lookupTariffPrice(productName, packageSize, printedMrp) {
 export async function analyzeEvidenceBundle(input) {
   const details = input.passengerProvidedDetails || {};
   const vendorAmounts = extractAmounts(input.vendorTranscript);
+  const ocrMrp = extractOcrMrp(input.productOcrText);
   const contradictions = [];
 
   if (
@@ -66,6 +75,21 @@ export async function analyzeEvidenceBundle(input) {
       sourceB: 'Passenger Claim',
       valueB: `₹${details.amountDemanded}`,
       description: 'Amount mentioned in vendor transcript differs from passenger-entered demanded amount.'
+    });
+  }
+
+  if (
+    typeof ocrMrp === 'number' &&
+    typeof details.printedMrp === 'number' &&
+    Math.abs(ocrMrp - details.printedMrp) > 0.01
+  ) {
+    contradictions.push({
+      field: 'printedMrp',
+      sourceA: 'Product OCR Text',
+      valueA: `₹${ocrMrp}`,
+      sourceB: 'Passenger / Corrected MRP',
+      valueB: `₹${details.printedMrp}`,
+      description: 'OCR-detected printed MRP differs from entered printed MRP.'
     });
   }
 
@@ -86,10 +110,15 @@ export async function analyzeEvidenceBundle(input) {
   if (!details.productName) missingInformation.push('Product name missing.');
   if (typeof details.amountDemanded !== 'number') missingInformation.push('Amount demanded missing.');
 
-  const priceInfo = lookupTariffPrice(details.productName, details.packageSize, details.printedMrp);
+  const resolvedMrp = details.printedMrp ?? ocrMrp ?? null;
+  const priceInfo = lookupTariffPrice(details.productName, details.packageSize, resolvedMrp);
   const qty = Math.max(1, details.quantity || 1);
   const expectedTotal = priceInfo.unitPrice ? priceInfo.unitPrice * qty : null;
   const demanded = details.amountDemanded ?? details.amountPaid ?? null;
+  const priceDifference =
+    typeof demanded === 'number' && typeof expectedTotal === 'number'
+      ? Number((demanded - expectedTotal).toFixed(2))
+      : null;
 
   let outcome = 'INSUFFICIENT_EVIDENCE';
   let findingsSummary = 'Insufficient structured data to evaluate pricing.';
@@ -100,7 +129,7 @@ export async function analyzeEvidenceBundle(input) {
       findingsSummary = `Price could not be independently verified for ${details.productName}. Demanded amount recorded: ₹${demanded}.`;
     } else if (demanded > expectedTotal + 0.01) {
       outcome = 'POTENTIAL_OVERCHARGING';
-      findingsSummary = `Potential overcharging observed: ₹${demanded} demanded for ${qty} x ${details.productName} vs reference total ₹${expectedTotal}.`;
+      findingsSummary = `Potential overcharging observed: ₹${demanded} demanded for ${qty} x ${details.productName} vs reference total ₹${expectedTotal} (difference: ₹${priceDifference}). This is an evidence observation, not a determination of guilt.`;
     } else {
       outcome = 'NO_APPARENT_DISCREPANCY';
       findingsSummary = `No apparent discrepancy: ₹${demanded} does not exceed reference total ₹${expectedTotal}.`;
@@ -128,13 +157,22 @@ export async function analyzeEvidenceBundle(input) {
     // Preserve deterministic analysis if remote LLM fails
   }
 
+  const checklist = [
+    { label: 'Vendor audio or transcript', present: Boolean(input.vendorTranscript) },
+    { label: 'Passenger statement', present: Boolean(input.passengerTranscript) },
+    { label: 'Product details', present: Boolean(details.productName) },
+    { label: 'Demanded amount', present: typeof demanded === 'number' },
+    { label: 'Price reference (MRP or tariff)', present: priceInfo.verificationStatus !== 'UNVERIFIED' }
+  ];
+  const score = checklist.filter((c) => c.present).length;
+
   return {
     extractedData: {
       productName: details.productName ?? null,
       brand: details.brand ?? null,
       packageSize: details.packageSize ?? null,
       quantity: qty,
-      printedMrp: details.printedMrp ?? null,
+      printedMrp: resolvedMrp,
       amountDemanded: demanded,
       amountPaid: details.amountPaid ?? null,
       purchaseCompleted: details.purchaseCompleted ?? true,
@@ -147,6 +185,16 @@ export async function analyzeEvidenceBundle(input) {
     outcome,
     verificationStatus: priceInfo.verificationStatus,
     priceSource: priceInfo.priceSource,
+    applicableUnitPrice: priceInfo.unitPrice,
+    expectedTotal,
+    priceDifference,
+    evidenceCompleteness: {
+      score,
+      maxScore: checklist.length,
+      percentage: Math.round((score / checklist.length) * 100),
+      checklist
+    },
+    analysisMode: isAiEnriched ? 'ai_enriched' : 'deterministic_manual',
     isAiEnriched
   };
 }

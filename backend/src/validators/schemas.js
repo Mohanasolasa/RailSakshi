@@ -104,3 +104,35 @@ export const reportSyncSchema = z.object({
   passengerApproved: z.boolean(),
   createdAt: z.number().int().nonnegative()
 });
+
+export const incidentPatchSchema = z.object({
+  productName: z.string().max(140).nullable().optional(),
+  brand: z.string().max(100).nullable().optional(),
+  packageSize: z.string().max(60).nullable().optional(),
+  quantity: z.number().int().min(1).max(500).optional(),
+  printedMrp: z.number().nonnegative().max(100000).nullable().optional(),
+  amountDemanded: z.number().nonnegative().max(100000).nullable().optional(),
+  amountPaid: z.number().nonnegative().max(100000).nullable().optional(),
+  purchaseCompleted: z.boolean().optional(),
+  status: z.enum([
+    'DRAFT',
+    'RECORDING_VENDOR',
+    'RECORDING_PASSENGER',
+    'EVIDENCE_COLLECTED',
+    'ANALYZED',
+    'REPORT_APPROVED',
+    'COMPLAINT_PREPARED'
+  ]).optional(),
+  complaintReference: z.string().max(80).nullable().optional()
+});
+
+export const transcriptUpsertSchema = z.object({
+  id: z.string().uuid().optional(),
+  incidentId: z.string().uuid(),
+  evidenceId: z.string().uuid().nullable().optional(),
+  transcriptType: z.enum(['VENDOR_CONVERSATION', 'PASSENGER_STATEMENT']),
+  language: z.string().max(16).default('en'),
+  originalText: z.string().max(15000).default(''),
+  correctedText: z.string().max(15000).nullable().optional(),
+  uncertaintyNote: z.string().max(500).nullable().optional()
+});

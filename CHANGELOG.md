@@ -2,6 +2,14 @@
 
 All notable changes to RailSakshi are documented in this file.
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- React + Vite Round 2 Web Prototype (`web/`) exposing all 7 RailSakshi workflow screens on port `3000`: Dashboard, Journey Registration, Vendor Recording, Passenger Statement, Product Evidence, Analysis, and Report with downloadable pure-JS PDF 1.4 generation.
+- Persistent file-backed JSON + media store (`DATA_DIR`) in `backend/` plus list, bundle, patch, evidence upload/stream/delete, and transcript endpoints while preserving all existing Android API contracts.
+- Containerization deliverables: `web/Dockerfile`, `web/nginx.conf`, `backend/Dockerfile`, `.dockerignore` files, and `docker-compose.yml` running without external API credentials.
+- Vitest + React Testing Library test suite (`web/src/test/App.test.jsx`) and extended backend tests (`backend/tests/api.test.js`).
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

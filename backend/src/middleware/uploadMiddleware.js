@@ -11,6 +11,14 @@ const ALLOWED_AUDIO_MIMES = new Set([
   'application/octet-stream'
 ]);
 
+const ALLOWED_MEDIA_MIMES = new Set([
+  ...ALLOWED_AUDIO_MIMES,
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp'
+]);
+
 export const audioUploadMiddleware = multer({
   storage: multer.memoryStorage(),
   limits: {
@@ -21,6 +29,20 @@ export const audioUploadMiddleware = multer({
       cb(null, true);
     } else {
       cb(new Error('Unsupported audio MIME type.'));
+    }
+  }
+});
+
+export const evidenceUploadMiddleware = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 25 * 1024 * 1024
+  },
+  fileFilter: (_req, file, cb) => {
+    if (ALLOWED_MEDIA_MIMES.has(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Unsupported evidence MIME type.'));
     }
   }
 });

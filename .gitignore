@@ -22,12 +22,16 @@ keystore.properties
 !.env.example
 google-services.json
 
-# Backend
+# Backend & Web
 backend/node_modules/
 backend/dist/
 backend/coverage/
 backend/uploads/
+backend/data/
 backend/*.log
+web/node_modules/
+web/dist/
+web/coverage/
 
 # Private passenger recordings, evidence & generated documents
 *.m4a

@@ -1,19 +1,30 @@
 import { ok, fail } from '../utils/apiResponse.js';
 import {
   analyzeEvidenceRequestSchema,
+  incidentPatchSchema,
   incidentSyncSchema,
   journeySyncSchema,
   ocrRequestSchema,
-  reportSyncSchema
+  reportSyncSchema,
+  transcriptUpsertSchema
 } from '../validators/schemas.js';
 import {
+  deleteEvidenceRecord,
+  getEvidenceFileInfo,
+  getIncidentBundle,
   getIncidentById,
   getJourneyById,
   getReportById,
+  listIncidents,
+  listJourneys,
+  patchIncident,
+  saveAnalysisResult,
+  saveEvidenceWithMedia,
   uploadPrivateAudio,
   upsertIncident,
   upsertJourney,
-  upsertReport
+  upsertReport,
+  upsertTranscript
 } from '../repositories/dataStoreRepository.js';
 import { transcribeAudioBuffer } from '../integrations/speechService.js';
 import { extractOcrFromBase64 } from '../integrations/ocrService.js';
@@ -27,6 +38,15 @@ export async function createOrSyncJourney(req, res, next) {
     }
     const saved = await upsertJourney(parsed.data, req.user?.id || null);
     return ok(res, saved, 201);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function fetchJourneys(_req, res, next) {
+  try {
+    const items = await listJourneys();
+    return ok(res, items);
   } catch (err) {
     return next(err);
   }
@@ -55,11 +75,112 @@ export async function createOrSyncIncident(req, res, next) {
   }
 }
 
+export async function updateIncident(req, res, next) {
+  try {
+    const parsed = incidentPatchSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return fail(res, 400, 'VALIDATION_ERROR', parsed.error.issues[0]?.message || 'Invalid update payload.');
+    }
+    const updated = await patchIncident(req.params.id, parsed.data);
+    if (!updated) return fail(res, 404, 'NOT_FOUND', 'Incident not found.');
+    return ok(res, updated);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function fetchIncidents(req, res, next) {
+  try {
+    const journeyId = req.query.journeyId ? String(req.query.journeyId) : null;
+    const items = await listIncidents(journeyId);
+    return ok(res, items);
+  } catch (err) {
+    return next(err);
+  }
+}
+
 export async function fetchIncident(req, res, next) {
   try {
     const incident = await getIncidentById(req.params.id);
     if (!incident) return fail(res, 404, 'NOT_FOUND', 'Incident not found.');
     return ok(res, incident);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function fetchIncidentBundle(req, res, next) {
+  try {
+    const bundle = await getIncidentBundle(req.params.id);
+    if (!bundle) return fail(res, 404, 'NOT_FOUND', 'Incident not found.');
+    return ok(res, bundle);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function uploadEvidence(req, res, next) {
+  try {
+    const incidentId = String(req.body.incidentId || '');
+    const evidenceType = String(req.body.evidenceType || '');
+    const allowedTypes = new Set([
+      'VENDOR_AUDIO',
+      'PASSENGER_AUDIO',
+      'PRODUCT_IMAGE',
+      'RECEIPT_IMAGE',
+      'TICKET_IMAGE'
+    ]);
+
+    if (!incidentId || !allowedTypes.has(evidenceType)) {
+      return fail(res, 400, 'VALIDATION_ERROR', 'Valid incidentId and evidenceType are required.');
+    }
+
+    const saved = await saveEvidenceWithMedia({
+      id: req.body.id ? String(req.body.id) : undefined,
+      incidentId,
+      evidenceType,
+      mimeType: req.file?.mimetype || String(req.body.mimeType || 'application/octet-stream'),
+      fileBuffer: req.file?.buffer || null,
+      originalName: req.file?.originalname || null,
+      ocrRawText: req.body.ocrRawText ? String(req.body.ocrRawText) : null,
+      userId: req.user?.id || null
+    });
+
+    return ok(res, saved, 201);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function streamEvidenceFile(req, res, next) {
+  try {
+    const info = getEvidenceFileInfo(req.params.id);
+    if (!info) return fail(res, 404, 'NOT_FOUND', 'Evidence file not found.');
+    res.setHeader('Content-Type', info.mimeType);
+    return res.sendFile(info.fullPath);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function removeEvidence(req, res, next) {
+  try {
+    const deleted = await deleteEvidenceRecord(req.params.id);
+    if (!deleted) return fail(res, 404, 'NOT_FOUND', 'Evidence not found.');
+    return ok(res, { deleted: true });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function saveTranscript(req, res, next) {
+  try {
+    const parsed = transcriptUpsertSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return fail(res, 400, 'VALIDATION_ERROR', parsed.error.issues[0]?.message || 'Invalid transcript payload.');
+    }
+    const saved = await upsertTranscript(parsed.data);
+    return ok(res, saved, 201);
   } catch (err) {
     return next(err);
   }
@@ -112,7 +233,7 @@ export async function runOcr(req, res, next) {
     }
     const ocrResult = await extractOcrFromBase64(parsed.data);
     if (!ocrResult.configured) {
-      return fail(res, 503, 'OCR_UNCONFIGURED', 'Server OCR requires GEMINI_API_KEY; use on-device ML Kit OCR.');
+      return fail(res, 503, 'OCR_UNCONFIGURED', 'Server OCR requires GEMINI_API_KEY; use on-device ML Kit OCR or manual entry.');
     }
     return ok(res, ocrResult);
   } catch (err) {
@@ -127,6 +248,7 @@ export async function analyzeEvidence(req, res, next) {
       return fail(res, 400, 'VALIDATION_ERROR', parsed.error.issues[0]?.message || 'Invalid analysis payload.');
     }
     const analysis = await analyzeEvidenceBundle(parsed.data);
+    await saveAnalysisResult(parsed.data.incidentId, analysis);
     return ok(res, analysis);
   } catch (err) {
     return next(err);

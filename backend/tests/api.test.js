@@ -198,4 +198,47 @@ describe('RailSakshi Backend API', () => {
     const getBody = await getRes.json();
     assert.equal(getBody.data.passengerApproved, true);
   });
+
+  it('supports listing journeys, updating incidents, saving transcripts, uploading evidence, and fetching incident bundle', async () => {
+    const journeysRes = await fetch(`${baseUrl}/api/journeys`);
+    assert.equal(journeysRes.status, 200);
+    const journeysBody = await journeysRes.json();
+    assert.ok(journeysBody.data.some((j) => j.id === journeyId));
+
+    const patchRes = await fetch(`${baseUrl}/api/incidents/${incidentId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amountDemanded: 30, complaintReference: 'RM-WEB-101' })
+    });
+    assert.equal(patchRes.status, 200);
+
+    const trRes = await fetch(`${baseUrl}/api/transcripts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        incidentId,
+        transcriptType: 'PASSENGER_STATEMENT',
+        language: 'en',
+        originalText: 'Vendor demanded 30 rupees.',
+        correctedText: 'Vendor demanded 30 rupees for Rail Neer 1L.'
+      })
+    });
+    assert.equal(trRes.status, 201);
+
+    const form = new FormData();
+    form.append('incidentId', incidentId);
+    form.append('evidenceType', 'PRODUCT_IMAGE');
+    form.append('file', new Blob([Buffer.from('fake-jpeg-data')], { type: 'image/jpeg' }), 'bottle.jpg');
+    const evRes = await fetch(`${baseUrl}/api/evidence`, { method: 'POST', body: form });
+    assert.equal(evRes.status, 201);
+    const evBody = await evRes.json();
+    assert.ok(evBody.data.fileUrl);
+
+    const bundleRes = await fetch(`${baseUrl}/api/incidents/${incidentId}/bundle`);
+    assert.equal(bundleRes.status, 200);
+    const bundleBody = await bundleRes.json();
+    assert.equal(bundleBody.data.incident.amountDemanded, 30);
+    assert.equal(bundleBody.data.evidences.length, 1);
+    assert.equal(bundleBody.data.transcripts.length, 1);
+  });
 });

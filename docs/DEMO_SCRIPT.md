@@ -1,25 +1,17 @@
-# Three-Minute Demonstration Script
+# Demonstration Script
 
-## 0:00 - 0:30 | Context & Multilingual First Launch
-- Launch **RailSakshi** (`SplashScreen` -> `LanguageSelectionScreen`).
-- Select Telugu / Hindi / English and demonstrate instant resource localisation and `OnboardingConsentScreen` explaining explicit recording safeguards.
+## Part A: Round 2 Web Prototype (`http://localhost:3000`)
 
-## 0:30 - 1:05 | Voice Journey Registration & Dashboard
-- On `JourneyRegistrationScreen`, trigger `"Welcome to RailSakshi. Please tell me your PNR or UTS ticket number."`
-- Speak `"I am travelling with PNR number 1123456789"` (or use ticket photo OCR / manual fallback).
-- Highlight the confirmation prompt and explicit `UNVERIFIED MANUAL ENTRY` transparency badge, then open `JourneyDashboardScreen`.
+1. **Launch Stack**: Run `docker compose up --build` (zero API keys required) and open `http://localhost:3000`.
+2. **Dashboard (`/`)**: Show RailSakshi branding, `API Connected` badge, `Deterministic / Manual Mode` notice, and empty state. Click **Register Journey**.
+3. **Journey Registration (`/journey/new`)**: Select PNR (`1123456789`), enter Train `12951`, `MMCT` to `NDLS`, highlight the `UNVERIFIED MANUAL ENTRY` badge and notice that no live railway API is fabricated, then save.
+4. **Vendor Recording (`/incidents/:id/vendor-recording`)**: Request microphone permission, start recording via browser `MediaRecorder`, show active badge + live timer, stop and play back audio, and demonstrate manual transcript fallback when `OPENAI_API_KEY` is unconfigured.
+5. **Passenger Statement (`/incidents/:id/passenger-statement`)**: Record a separate passenger explanation and enter written statement text.
+6. **Product Evidence (`/incidents/:id/product-evidence`)**: Upload or capture a product photo, enter `Rail Neer` (`1L`), quantity `1`, printed MRP `Rs. 15`, amount demanded `Rs. 25`, amount paid `Rs. 25`.
+7. **Analysis (`/incidents/:id/analysis`)**: Show `POTENTIAL_OVERCHARGING`, Rs. `10` difference, `VERIFIED_MRP`, evidence completeness score, contradictions (if any), and explicit `Deterministic / Manual Analysis` label.
+8. **Report (`/incidents/:id/report`)**: Review verification limitations, check the explicit passenger approval box, download the generated `.pdf` file, copy the RailMadad summary, review the 139 Helpline script, and optionally store a complaint reference.
 
-## 1:05 - 1:50 | Offline Audio Evidence & Supporting Photos
-- Tap **Report Overcharging Incident**.
-- Press **Start Recording** on `VendorRecordingScreen`: point out the foreground notification, elapsed timer, live waveform, and back-navigation guard. Stop and play back the saved `.m4a` via Media3.
-- Move to `PassengerStatementScreen`: record an independent passenger statement (never merged with vendor audio), enter item `Rail Neer 1L`, quantity `1`, printed MRP `₹15`, demanded `₹25`, and demonstrate the purchase-refusal toggle.
-- On `SupportingEvidenceScreen`, capture or upload a product photo and inspect on-device ML Kit OCR output with mandatory review.
-
-## 1:50 - 2:30 | Transcription, Evidence Intelligence & PDF Report
-- Show `TranscriptionReviewScreen` preserving original transcript separately from passenger edits.
-- Open `IncidentAnalysisScreen`: highlight evidence completeness, verified MRP vs AI observation separation, contradiction detection, and `"Price could not be independently verified."` safeguard for unlisted items.
-- Preview, approve, and export the local A4 PDF on `IncidentReportScreen`.
-
-## 2:30 - 3:00 | Complaint Assistance & Offline Sync Recovery
-- Open `ComplaintAssistanceScreen`: demonstrate Option A (RailMadad portal + copied summary + PDF attachment) and Option B (139 Helpline spoken script + dialer launch + manual reference storage).
-- Conclude by toggling connectivity to show `EvidenceSyncWorker` queueing offline changes cleanly without duplicating uploads.
+## Part B: Native Android App (`com.railsakshi.app`)
+1. Launch `RailSakshi` -> select Telugu / Hindi / Tamil / Kannada / Malayalam / English -> accept Recording & Evidence Consent.
+2. Register journey via voice prompt (`"Welcome to RailSakshi. Please tell me your PNR or UTS ticket number."`), manual fallback, or ticket OCR.
+3. Record vendor interaction (foreground microphone service + waveform + Media3 playback) and separate passenger statement, capture product photo with ML Kit OCR, run deterministic/AI analysis, approve and export A4 PDF, and open RailMadad / 139 Helpline assistance.

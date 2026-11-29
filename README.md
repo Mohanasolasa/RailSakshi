@@ -60,10 +60,23 @@ All core passenger protection flows operate offline: language selection, onboard
 
 ## Setup & Build Instructions
 
+### Docker Quick Start (Round 2 Web Prototype)
+
+No `.env` file or external API keys (OpenAI, Gemini, Supabase) are required to run the web prototype locally:
+
+```bash
+git clone <repository-url>
+cd RailSakshi
+docker compose up --build
+```
+
+Open `http://localhost:3000` in your browser. Nginx serves the React web application on port `3000` and proxies `/api/*` and `/health` to the Express backend (`backend:4000`), persisting local records and uploaded media in the `railsakshi_backend_data` volume.
+
 ### Prerequisites
 - Android Studio Ladybug+ / JDK 17 or 21 (`jbr-21`)
 - Android SDK 35 (`minSdk 26`)
-- Node.js 20+ (for backend)
+- Node.js 20+ (for backend and web dev)
+- Docker & Docker Compose v2+ (for containerized web prototype)
 
 ### Android App Build
 1. Set `sdk.dir` in `local.properties` (excluded from Git).
@@ -97,6 +110,13 @@ Base URL defaults to `http://10.0.2.2:4000/` for Android emulator development. S
   ./gradlew --no-daemon compileDebugKotlin testDebugUnitTest assembleDebug
   ```
 - Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
+- Web prototype build & tests:
+  ```bash
+  cd web
+  npm install
+  npm test
+  npm run build
+  ```
 - Backend API tests: `cd backend && npm test`
 - Current test reports: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md)
 - Physical device verification checklist: [docs/DEVICE_TESTING_CHECKLIST.md](docs/DEVICE_TESTING_CHECKLIST.md)

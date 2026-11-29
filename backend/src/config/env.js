@@ -5,7 +5,8 @@ dotenv.config();
 export const env = {
   port: Number(process.env.PORT || 4000),
   nodeEnv: process.env.NODE_ENV || 'development',
-  corsAllowedOrigins: (process.env.CORS_ALLOWED_ORIGINS || 'http://localhost:3000,http://10.0.2.2:4000')
+  dataDir: process.env.DATA_DIR || './data',
+  corsAllowedOrigins: (process.env.CORS_ALLOWED_ORIGINS || 'http://localhost:3000,http://localhost:5173,http://10.0.2.2:4000')
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean),

@@ -28,7 +28,7 @@ Outcome: **PASSED (28 / 28 tests, 0 failures, 0 errors, 0 skipped)**
 
 ## 3. Backend API Tests (`backend/`)
 Command: `cd backend && npm test` (`node --test tests/*.test.js`)  
-Outcome: **PASSED (8 / 8 tests, 0 failures, 0 skipped)**
+Outcome: **PASSED (9 / 9 tests, 0 failures, 0 skipped)**
 
 - `GET /health` service status & configuration flags: **PASS**
 - `POST /api/journeys` & `GET /api/journeys/:id`: **PASS**
@@ -38,6 +38,25 @@ Outcome: **PASSED (8 / 8 tests, 0 failures, 0 skipped)**
 - `POST /api/analyze` unverified price classification (`UNABLE_TO_VERIFY_PRICE`): **PASS**
 - `POST /api/transcribe` explicit `503 STT_UNCONFIGURED` when `OPENAI_API_KEY` absent: **PASS**
 - `POST /api/reports` & `GET /api/reports/:id`: **PASS**
+- `GET /api/journeys`, `PATCH /api/incidents/:id`, `POST /api/transcripts`, `POST /api/evidence`, and `GET /api/incidents/:id/bundle`: **PASS**
 
-## 4. Physical Device / Hardware Status
-- **Not Yet Executed**: Hardware microphone (`MediaRecorder`), `CameraX` camera capture, Android 14/15 runtime foreground service behavior, and `connectedDebugAndroidTest` have not yet been executed on a physical device. See [DEVICE_TESTING_CHECKLIST.md](DEVICE_TESTING_CHECKLIST.md).
+## 4. React Web Prototype Tests & Production Build (`web/`)
+Commands:
+- `cd web && npm test` (`vitest run`)
+- `cd web && npm run build` (`vite build`)
+
+Results:
+- **Vitest Unit & Component Tests**: **PASSED (6 / 6 tests, 0 failures)** in `src/test/App.test.jsx`:
+  - PNR/UTS digit validation without guessing (`validateIdentifier`)
+  - Dashboard clean empty-state load without API keys
+  - Journey Registration invalid PNR rejection & `UNVERIFIED MANUAL ENTRY` labeling
+  - AudioRecorderPanel graceful fallback when browser `MediaRecorder` is unavailable
+  - Analysis page deterministic finding display (`POTENTIAL_OVERCHARGING`, price difference, `Deterministic / Manual Analysis` label)
+  - Report page approval gate & valid `%PDF-` 1.4 byte generation (`buildPdfDocumentBytes`)
+- **Vite Production Build**: **PASSED** (`1601` modules transformed, `dist/index.html`, CSS `6.42 kB`, JS `251.01 kB`).
+- **Live Port 3000 Proxy & End-to-End API Verification**: Started `backend/src/server.js` (`PORT=4000`, `DATA_DIR` temp dir, zero API keys) and `vite preview --port 3000`, verified HTTP `200` on `/`, `/health` (`local_file_store`, `sttConfigured: false`, `llmConfigured: false`), `POST /api/journeys` (`201`), invalid input (`400`), `POST /api/incidents` (`201`), `POST /api/analyze` (`200 POTENTIAL_OVERCHARGING`), `POST /api/reports` (`201`), and `GET /api/incidents/:id/bundle` (`200`).
+
+## 5. Docker & Hardware Status
+- `docker compose config -q`: **PASSED** (`docker-compose.yml` validated cleanly).
+- **Live Docker Container Run**: Not executed on this host because the Docker Desktop daemon (`dockerDesktopLinuxEngine`) was not running.
+- **Physical Device / Browser Hardware Status**: Hardware microphone (`MediaRecorder`), `CameraX` / browser webcam capture, Android 14/15 foreground service behavior, and `connectedDebugAndroidTest` have not yet been executed on physical hardware. See [DEVICE_TESTING_CHECKLIST.md](DEVICE_TESTING_CHECKLIST.md).
