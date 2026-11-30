@@ -49,3 +49,8 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Root dependencies
+node_modules/
+
+supabase/.temp/
